@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SantiGames | Papelería y Abarrotes</title>
+    <style>
+        /* Estilos Globales y Paleta de Colores Neón */
+        :root {
+            --bg-color: #0d0e15;
+            --surface-color: #171923;
+            --primary-color: #00f2fe;
+            --secondary-color: #4facfe;
+            --accent-color: #ff007f;
+            --text-color: #ffffff;
+            --text-muted: #a0aec0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Barra de Navegación */
+        header {
+            background-color: rgba(23, 25, 35, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Sección Hero (Inicio) */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            background: radial-gradient(circle at center, #1e1b4b 0%, var(--bg-color) 70%);
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--bg-color);
+            padding: 0.8rem 2.5rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.6);
+        }
+
+        /* Sección Historia con Botón Desplegable */
+        .history-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .history-summary {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+        }
+
+        .btn-history {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-history:hover {
+            background: var(--primary-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+
+        .history-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease;
+            background-color: var(--surface-color);
+            border-radius: 12px;
+            text-align: left;
+            margin-top: 1.5rem;
+            border: 1px solid transparent;
+        }
+
+        .history-content.show {
+            max-height: 500px; /* Ajustar según el largo del texto */
+            padding: 2rem;
+            border-color: #2d3748;
+        }
+
+        /* Sección de Servicios / Departamentos */
+        .services-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: var(--surface-color);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2d3748;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .service-img-placeholder {
+            height: 180px;
+            background: linear-gradient(135deg, #1f4068 0%, #162447 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        .service-info {
+            padding: 1.5rem;
+        }
+
+        .service-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .service-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer / Pie de página */
+        footer {
+            background-color: var(--surface-color);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid #2d3748;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Ajustes para pantallas pequeñas */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">SantiGames</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#historia">Nuestra Historia</a></li>
+                    <li><a href="#servicios">Productos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>SantiGames</h1>
+        <p>Tu solución integral en Papelería y Abarrotes en Tres Valles. Calidad, excelente precio y atención familiar desde 2014.</p>
+        <a href="#servicios"><button class="btn">Ver Productos</button></a>
+    </section>
+
+    <section class="history-section" id="historia">
+        <h2 class="section-title">Nuestra Historia</h2>
+        <p class="history-summary">Conoce cómo un pequeño sueño con 3 Xbox se convirtió en la tienda favorita de nuestra comunidad.</p>
+        
+        <button class="btn-history" onclick="toggleHistoria()">Conoce nuestra Historia</button>
+        
+        <div class="history-content" id="historiaTexto">
+            <p>La información local se fundó en julio de 2014 por la familia Rodriguez compuesta por una pareja con un pequeño hijo, que en busca de un sustento y con los pocos ahorros que poseían en ese momento logrando rentar un local en la colonia obrera, tres valles, Veracruz, frente la primaria José María Martínez Rodríguez, siendo originalmente un ciber de juegos al inicio con 3 Xbox y 3 televisores de ahí el origen del nombre santigames, para atender las necesidades de las personas, al paso del tiempo fue evolucionando lentamente para vender jugos y dulces, después papelería, tareas y etc. constantemente expandiéndose, en 3 años logrando juntar el suficiente capital para comprar un terreno y en ese mismo terreno finalmente en el 2018 construir la primera sucursal oficial de santigames y convirtiéndose formalmente en una papelería y dulcería y actualmente una tienda de abarrotes, regalos y con planes a futuro ampliarla más y poner más sucursales expandiendo así los productos más baratos y de la mejor calidad.</p>
+        </div>
+    </section>
+
+    <section class="services-section" id="servicios">
+        <h2 class="section-title">Giro Principal y Productos</h2>
+        
+        <div class="grid-services">
+            <div class="service-card">
+                <div class="service-img-placeholder">Papelería</div>
+                <div class="service-info">
+                    <h3>Artículos de Papelería</h3>
+                    <p>Todo lo que necesitas para tus tareas escolares y oficina. Copias, impresiones, útiles y material didáctico con la mejor atención frente a la primaria.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-img-placeholder">Abarrotes</div>
+                <div class="service-info">
+                    <h3>Abarrotes y Dulcería</h3>
+                    <p>Sustento y variedad para tu hogar. Ofrecemos productos de la canasta básica, dulces, jugos y refrescos de la más alta calidad y al mejor precio.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-img-placeholder">Regalos y Más</div>
+                <div class="service-info">
+                    <h3>Regalos y Detalles</h3>
+                    <p>Encuentra el detalle perfecto para cualquier ocasión especial. Continuamos expandiéndonos para traerte novedades constantemente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SantiGames - Colonia Obrera, Tres Valles, Veracruz.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Evolucionando con calidad desde 2014.</p>
+    </footer>
+
+    <script>
+        function toggleHistoria() {
+            var el = document.getElementById("historiaTexto");
+            el.classList.toggle("show");
+            
+            // Cambiar el texto del botón dependiendo del estado
+            var btn = document.querySelector(".btn-history");
+            if(el.classList.contains("show")) {
+                btn.textContent = "Cerrar Historia";
+            } else {
+                btn.textContent = "Conoce nuestra Historia";
+            }
+        }
+    </script>
+
+</body>
+</html>
