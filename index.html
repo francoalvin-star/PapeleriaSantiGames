@@ -14,6 +14,7 @@
             --accent-color: #ff007f;
             --text-color: #ffffff;
             --text-muted: #a0aec0;
+            --pack-bg: #1e1e2f;
         }
 
         * {
@@ -77,7 +78,7 @@
 
         /* Sección Hero (Inicio) */
         .hero {
-            height: 80vh;
+            height: 60vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -103,6 +104,7 @@
             margin-bottom: 2rem;
         }
 
+        /* Botones de menú generales */
         .btn {
             background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
             color: var(--bg-color);
@@ -122,18 +124,12 @@
             box-shadow: 0 6px 20px rgba(0, 242, 254, 0.6);
         }
 
-        /* Sección Historia con Botón Desplegable */
+        /* Sección Historia */
         .history-section {
             max-width: 900px;
             margin: 0 auto;
-            padding: 5rem 2rem;
+            padding: 4rem 2rem;
             text-align: center;
-        }
-
-        .history-summary {
-            font-size: 1.2rem;
-            color: var(--text-color);
-            margin-bottom: 2rem;
         }
 
         .btn-history {
@@ -163,24 +159,23 @@
             border-radius: 12px;
             text-align: left;
             margin-top: 1.5rem;
-            border: 1px solid transparent;
         }
 
         .history-content.show {
-            max-height: 500px; /* Ajustar según el largo del texto */
+            max-height: 600px;
             padding: 2rem;
-            border-color: #2d3748;
+            border: 1px solid #2d3748;
         }
 
-        /* Sección de Servicios / Departamentos */
-        .services-section {
+        /* NUEVA SECCIÓN: MENÚ DE PRODUCTOS INTERACTIVOS */
+        .catalog-section {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 5rem 2rem;
+            padding: 4rem 2rem;
+            text-align: center;
         }
 
         .section-title {
-            text-align: center;
             font-size: 2.5rem;
             margin-bottom: 3rem;
             text-transform: uppercase;
@@ -197,52 +192,133 @@
             border-radius: 2px;
         }
 
-        .grid-services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2.5rem;
+        /* Contenedor de Botones de Categorías */
+        .category-menu {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
         }
 
-        .service-card {
+        .btn-menu {
             background-color: var(--surface-color);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #2d3748;
-            transition: transform 0.3s, border-color 0.3s;
+            color: var(--text-color);
+            border: 2px solid #2d3748;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        .service-card:hover {
-            transform: translateY(-10px);
+        .btn-menu:hover, .btn-menu.active {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Bloques de Contenido Ocultos/Visibles */
+        .menu-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid de Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--surface-color);
+            border: 1px solid #2d3748;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
             border-color: var(--primary-color);
         }
 
-        .service-img-placeholder {
-            height: 180px;
-            background: linear-gradient(135deg, #1f4068 0%, #162447 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.5rem;
-            color: var(--primary-color);
-            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            background-color: #2d3748; /* Fondo gris por si no hay imagen */
         }
 
-        .service-info {
-            padding: 1.5rem;
-        }
-
-        .service-info h3 {
+        .product-card h4 {
+            font-size: 1.1rem;
             margin-bottom: 0.5rem;
-            font-size: 1.4rem;
         }
 
-        .service-info p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
+        .product-price {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: bold;
         }
 
-        /* Footer / Pie de página */
+        /* Estilos Especiales para los COMBOS / PACKS */
+        .pack-container {
+            background: linear-gradient(135deg, var(--pack-bg) 0%, #111 100%);
+            border: 2px dashed var(--accent-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.1);
+        }
+
+        .pack-container h3 {
+            color: var(--accent-color);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pack-container ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .pack-container ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .pack-container ul li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
         footer {
             background-color: var(--surface-color);
             text-align: center;
@@ -253,14 +329,10 @@
             font-size: 0.9rem;
         }
 
-        /* Ajustes para pantallas pequeñas */
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .hero h1 {
-                font-size: 2.3rem;
-            }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.3rem; }
+            .category-menu { flex-direction: column; }
         }
     </style>
 </head>
@@ -273,8 +345,7 @@
                 <ul class="nav-links">
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="#historia">Nuestra Historia</a></li>
-                    <li><a href="#servicios">Productos</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
                 </ul>
             </nav>
         </div>
@@ -283,67 +354,204 @@
     <section class="hero" id="inicio">
         <h1>SantiGames</h1>
         <p>Tu solución integral en Papelería y Abarrotes en Tres Valles. Calidad, excelente precio y atención familiar desde 2014.</p>
-        <a href="#servicios"><button class="btn">Ver Productos</button></a>
+        <a href="#catalogo"><button class="btn">Explorar Catálogo</button></a>
     </section>
 
     <section class="history-section" id="historia">
         <h2 class="section-title">Nuestra Historia</h2>
-        <p class="history-summary">Conoce cómo un pequeño sueño con 3 Xbox se convirtió en la tienda favorita de nuestra comunidad.</p>
-        
         <button class="btn-history" onclick="toggleHistoria()">Conoce nuestra Historia</button>
-        
         <div class="history-content" id="historiaTexto">
             <p>La información local se fundó en julio de 2014 por la familia Rodriguez compuesta por una pareja con un pequeño hijo, que en busca de un sustento y con los pocos ahorros que poseían en ese momento logrando rentar un local en la colonia obrera, tres valles, Veracruz, frente la primaria José María Martínez Rodríguez, siendo originalmente un ciber de juegos al inicio con 3 Xbox y 3 televisores de ahí el origen del nombre santigames, para atender las necesidades de las personas, al paso del tiempo fue evolucionando lentamente para vender jugos y dulces, después papelería, tareas y etc. constantemente expandiéndose, en 3 años logrando juntar el suficiente capital para comprar un terreno y en ese mismo terreno finalmente en el 2018 construir la primera sucursal oficial de santigames y convirtiéndose formalmente en una papelería y dulcería y actualmente una tienda de abarrotes, regalos y con planes a futuro ampliarla más y poner más sucursales expandiendo así los productos más baratos y de la mejor calidad.</p>
         </div>
     </section>
 
-    <section class="services-section" id="servicios">
-        <h2 class="section-title">Giro Principal y Productos</h2>
+    <section class="catalog-section" id="catalogo">
+        <h2 class="section-title">Nuestros Productos</h2>
         
-        <div class="grid-services">
-            <div class="service-card">
-                <div class="service-img-placeholder">Papelería</div>
-                <div class="service-info">
-                    <h3>Artículos de Papelería</h3>
-                    <p>Todo lo que necesitas para tus tareas escolares y oficina. Copias, impresiones, útiles y material didáctico con la mejor atención frente a la primaria.</p>
-                </div>
-            </div>
+        <div class="category-menu">
+            <button class="btn-menu active" onclick="cambiarCategoria('canasta')">Pack Canasta Básica</button>
+            <button class="btn-menu" onclick="cambiarCategoria('papeleria')">Papelería</button>
+            <button class="btn-menu" onclick="cambiarCategoria('regalos')">Regalos y más</button>
+        </div>
 
-            <div class="service-card">
-                <div class="service-img-placeholder">Abarrotes</div>
-                <div class="service-info">
-                    <h3>Abarrotes y Dulcería</h3>
-                    <p>Sustento y variedad para tu hogar. Ofrecemos productos de la canasta básica, dulces, jugos y refrescos de la más alta calidad y al mejor precio.</p>
+        <div id="canasta" class="menu-content active">
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="imagen-aceite.jpg" alt="Aceite vegetal">
+                    <h4>Aceite vegetal</h4>
+                    <p class="product-price">$45.00</p>
                 </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-img-placeholder">Regalos y Más</div>
-                <div class="service-info">
-                    <h3>Regalos y Detalles</h3>
-                    <p>Encuentra el detalle perfecto para cualquier ocasión especial. Continuamos expandiéndonos para traerte novedades constantemente.</p>
+                <div class="product-card">
+                    <img src="imagen-arroz.jpg" alt="Arroz">
+                    <h4>Arroz</h4>
+                    <p class="product-price">$26.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="imagen-azucar.jpg" alt="Azúcar">
+                    <h4>Azúcar</h4>
+                    <p class="product-price">$25.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="imagen-carne.jpg" alt="Carne de res">
+                    <h4>Carne de res</h4>
+                    <p class="product-price">$250.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="imagen-frijol.jpg" alt="Frijol">
+                    <h4>Frijol</h4>
+                    <p class="product-price">$26.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="imagen-leche.jpg" alt="Leche">
+                    <h4>Leche</h4>
+                    <p class="product-price">$25.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="imagen-manzana.jpg" alt="Manzana">
+                    <h4>Manzana</h4>
+                    <p class="product-price">$32.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="imagen-tortilla.jpg" alt="Tortilla">
+                    <h4>Tortilla</h4>
+                    <p class="product-price">$26.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="imagen-pan.jpg" alt="Pan blanco">
+                    <h4>Pan blanco</h4>
+                    <p class="product-price">$50.00</p>
                 </div>
             </div>
         </div>
+
+        <div id="papeleria" class="menu-content">
+            <div class="products-grid">
+                <div class="product-card">
+                    <h4>Cuaderno cuadro chico</h4>
+                    <p class="product-price">$40.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Cuaderno raya</h4>
+                    <p class="product-price">$40.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Lápiz de grafito</h4>
+                    <p class="product-price">$23.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Sacapuntas</h4>
+                    <p class="product-price">$19.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Borrador</h4>
+                    <p class="product-price">$11.44</p>
+                </div>
+                <div class="product-card">
+                    <h4>Colores</h4>
+                    <p class="product-price">$99.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Corrector</h4>
+                    <p class="product-price">$52.00</p>
+                </div>
+            </div>
+
+            <div class="pack-container">
+                <h3>🎒 Pack de Equipo Escolar</h3>
+                <ul>
+                    <li>Lápiz</li>
+                    <li>Borrador</li>
+                    <li>Colores</li>
+                    <li>Sacapuntas</li>
+                    <li>Cuaderno</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="regalos" class="menu-content">
+            <div class="products-grid">
+                <div class="product-card">
+                    <h4>Coche de plástico</h4>
+                    <p class="product-price">$135.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Barbie</h4>
+                    <p class="product-price">$80.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Muñeco de luchador</h4>
+                    <p class="product-price">$50.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Chocolate</h4>
+                    <p class="product-price">$136.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Caja de regalo</h4>
+                    <p class="product-price">$70.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Hoja de colorear</h4>
+                    <p class="product-price">$12.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Pintura de brillo</h4>
+                    <p class="product-price">$65.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Muñeco de peluche</h4>
+                    <p class="product-price">$100.00</p>
+                </div>
+                <div class="product-card">
+                    <h4>Carta de festejo</h4>
+                    <p class="product-price">$15.00</p>
+                </div>
+            </div>
+
+            <div class="pack-container">
+                <h3>💝 Pack Detallito</h3>
+                <ul>
+                    <li>Chocolate</li>
+                    <li>Caja de regalo</li>
+                    <li>Carta de festejo</li>
+                    <li>Muñeco de peluche</li>
+                </ul>
+            </div>
+        </div>
+
     </section>
 
     <footer>
         <p>&copy; 2026 SantiGames - Colonia Obrera, Tres Valles, Veracruz.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Evolucionando con calidad desde 2014.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Precios competitivos y de la mejor calidad.</p>
     </footer>
 
     <script>
+        // Función para abrir/cerrar la historia
         function toggleHistoria() {
             var el = document.getElementById("historiaTexto");
             el.classList.toggle("show");
-            
-            // Cambiar el texto del botón dependiendo del estado
             var btn = document.querySelector(".btn-history");
-            if(el.classList.contains("show")) {
-                btn.textContent = "Cerrar Historia";
-            } else {
-                btn.textContent = "Conoce nuestra Historia";
-            }
+            btn.textContent = el.classList.contains("show") ? "Cerrar Historia" : "Conoce nuestra Historia";
+        }
+
+        // Función para alternar entre categorías del catálogo
+        function cambiarCategoria(categoriaId) {
+            // Ocultar todos los contenidos
+            var contenidos = document.querySelectorAll('.menu-content');
+            contenidos.forEach(function(content) {
+                content.classList.remove('active');
+            });
+
+            // Quitar clase activa a todos los botones
+            var botones = document.querySelectorAll('.btn-menu');
+            botones.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+
+            // Mostrar la categoría seleccionada y activar su botón
+            document.getElementById(categoriaId).classList.add('active');
+            event.currentTarget.classList.add('active');
         }
     </script>
 
